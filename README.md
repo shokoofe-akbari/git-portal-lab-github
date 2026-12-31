@@ -1,36 +1,56 @@
-# Git State Lab — BugCharm
+# Git State Lab · BugCharm
 
-آزمایشگاه تعاملی کارگاه Git و GitHub، طراحی و تدریس شکوفه اکبری.
+Learn what Git is doing, not just which command to type. Git State Lab is a Persian-language interactive learning environment for exploring version control through visual file states, commit graphs, and practice exercises.
 
-## انتشار بدون اجرای محلی
+**[Open the live lab](https://git-portal-lab-github.vercel.app/)** · [Companion workshop materials](https://github.com/shokoofe-akbari/GitAndGitHubWorkshop) · [Persian deployment guide](README.fa.md)
 
-این نسخه برای Build مستقیم روی Vercel تنظیم شده است و لازم نیست پیش از انتشار روی سیستم شخصی اجرا شود. فایل `vercel.json` به‌صورت صریح Framework، دستور نصب، دستور Build و پوشهٔ خروجی را تعیین می‌کند.
+## Try a five-minute exercise
 
-1. محتویات این پوشه را در ریشهٔ Repository قرار دهید؛ `package.json` و `vercel.json` باید مستقیماً در صفحهٔ اول Repository دیده شوند.
-2. تغییرات را روی شاخهٔ متصل به Vercel، معمولاً `main`، Commit کنید.
-3. در Vercel از مسیر **Project → Settings → Build and Deployment** مقدار **Framework Preset** را یک‌بار روی **Vite** قرار دهید.
-4. در **Root Directory** مقدار `./` را انتخاب کنید.
-5. آخرین Commit را Redeploy کنید. Pushهای بعدی به‌صورت خودکار Deploy می‌شوند.
+1. Open **State Lab**. The initial working directory contains `app.js`, `README.md`, and `style.css`.
+2. Run `git add app.js`. The app.js card moves to **Staging Area**; the other two files stay in the working directory.
+3. Run `git commit -m "feat: snapshot"`. The staged card moves to **Local Repository**.
+4. Run `git push -u origin main`. The committed card moves to **Remote Repository**.
 
-تنظیمات قطعی این پروژه:
+These are simulations inside the lab: they do not execute shell commands, make real commits, contact GitHub, or require GitHub credentials. A real Git repository stores snapshots and references rather than moving files between physical folders.
 
-```text
-Framework: Vite
-Install Command: npm install
-Build Command: npm run build
-Output Directory: dist
-Root Directory: ./
+## Explore the lab
+
+| Section | What to practice |
+| --- | --- |
+| Home & Roadmap | Follow the learning path from basic Git concepts to collaboration. |
+| State Lab | Stage, commit, push, fetch, pull, and undo changes in a simulated workspace. |
+| Git Graph | Compare fast-forward merges, merge commits, squash merges, and rebasing; build a custom commit sequence. |
+| Quiz + Order | Check your understanding and arrange command sequences. |
+| Commands | Search command syntax and Persian explanations before experimenting. |
+
+## Run locally
+
+Prerequisite: Node.js 20.19+ (see the project's engine requirement) and npm.
+
+```bash
+git clone https://github.com/shokoofe-akbari/git-portal-lab-github.git
+cd git-portal-lab-github
+npm ci
+npm run dev
 ```
 
-## محیط‌ها
+Open the local address printed by Vite. The interface is Persian, while command examples use standard Git syntax.
 
-- Home: معرفی و مسیرهای سریع
-- Roadmap: نقشهٔ راه شش‌فصلی کارگاه
-- State Lab: آزمایشگاه تعاملی وضعیت فایل بین Working، Staging، Local و Remote
-- Git Graph: سناریوها، Custom Builder، Merge/Rebase و Zoom از 65 تا 180 درصد
-- Quiz + Order: ۹۰ سؤال، انتخاب تعداد تصادفی، ۲۰ مأموریت ترتیب دستور و گزارش آموزشی
-- Commands: مرجع قابل‌جست‌وجو و قابل‌کپی
+To type-check and create production assets:
 
-## مدرس
+```bash
+npm run build
+npm run preview
+```
 
-شکوفه اکبری — [BugCharm](https://www.bugcharm.com)
+The build script runs TypeScript checks and Vite, writing static assets to `dist/`. The preview server is for local inspection, not production hosting.
+
+## Deployment
+
+The repository includes [vercel.json](vercel.json) with the Vite preset, `npm install` for installation, `npm run build` for the build, `dist` as output, and a single-page application rewrite. For troubleshooting and the original deployment instructions, see [README.fa.md](README.fa.md).
+
+## Scope
+
+This is a teaching simulator, not a replacement for Git or a full implementation of its object model. Use a disposable repository when practicing the corresponding commands in a real terminal, especially reset and force-push commands.
+
+Built with React, TypeScript, Vite, and Vazirmatn for [BugCharm](https://www.bugcharm.com).
